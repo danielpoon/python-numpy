@@ -1,0 +1,5 @@
+# Core scientific computing libraries
+numpy>=2.0.0,<3.0.0
+pandas>=2.0.0,<3.0.0
+
+

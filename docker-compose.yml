@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  python-numpy:
+    build: .
+    image: python-pandas-numpy:latest
+    container_name: python-numpy
+    volumes:
+      # Mount current directory to /app in container for development
+      - .:/app
+      # Mount a data directory for datasets
+      - ./data:/app/data
+    working_dir: /app
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    # Keep container running for interactive use
+    tty: true
+    stdin_open: true
+    # Override default command to keep container running
+    command: tail -f /dev/null
